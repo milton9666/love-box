@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta
+      name="format-detection"
+      content="telephone=no, email=no, address=no"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="For Mohona" />
+    <meta name="theme-color" content="#e84393" />
+    <meta name="msapplication-TileColor" content="#e84393" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="Cache-Control" content="public, max-age=31536000" />
+    <title>For Fatema Tuzzohora Mohona</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Admin Header with Login Button -->
+    <header id="adminHeader" class="admin-header">
+      <div class="admin-header-content">
+        <button id="adminLoginBtn" class="admin-login-btn">Admin Login</button>
+      </div>
+    </header>
+
+    <!-- Mouse trigger area for admin header -->
+    <div id="adminTriggerArea" class="admin-trigger-area"></div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Admin Login</h2>
+          <button class="close-btn" onclick="closeAdminModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+            <div class="form-group">
+              <label for="adminUsername">Username</label>
+              <input
+                type="text"
+                id="adminUsername"
+                name="username"
+                required
+                placeholder="Enter username"
+              />
+            </div>
+            <div class="form-group">
+              <label for="adminPassword">Password</label>
+              <input
+                type="password"
+                id="adminPassword"
+                name="password"
+                required
+                placeholder="Enter password"
+              />
+            </div>
+            <div id="loginError" class="error-message hidden"></div>
+            <button type="submit" class="btn btn-primary" style="width: 100%">
+              Login
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div id="adminDashboard" class="modal hidden">
+      <div class="modal-content admin-dashboard-modal">
+        <div class="modal-header">
+          <h2>Admin Dashboard</h2>
+          <button class="close-btn" onclick="closeAdminDashboard()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <!-- Stats Overview -->
+          <div class="admin-stats">
+            <div class="stat-card">
+              <h3>Total Decisions</h3>
+              <p id="totalDecisions" class="stat-number">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Yes</h3>
+              <p id="yesCount" class="stat-number yes-color">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Wait/Think</h3>
+              <p id="thinkCount" class="stat-number think-color">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Recent (7 days)</h3>
+              <p id="recentCount" class="stat-number">0</p>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="admin-actions">
+            <button onclick="loadDecisions()" class="btn btn-primary">
+              Refresh Data
+            </button>
+            <button onclick="clearTestData()" class="btn btn-secondary">
+              Clear Test Data
+            </button>
+            <button onclick="logoutAdmin()" class="btn btn-tertiary">
+              Logout
+            </button>
+          </div>
+
+          <!-- Admin Notifications -->
+          <div class="admin-notifications">
+            <h3>Notifications</h3>
+            <div id="notificationsList" class="notifications-list">
+              <!-- Notifications will be loaded here -->
+            </div>
+          </div>
+
+          <!-- Decisions Table -->
+          <div class="decisions-table-container">
+            <h3>All Decisions</h3>
+            <table id="decisionsTable" class="decisions-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Decision</th>
+                  <th>Time</th>
+                  <th>User</th>
+                  <th>Message</th>
+                  <th>IP Address</th>
+                  <th>User Agent</th>
+                  <th>Admin Decision</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="decisionsTableBody">
+                <!-- Decisions will be loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Welcome Section -->
+    <section id="welcome" class="section visible">
+      <div class="container">
+        <div class="welcome-content">
+          <h1 class="main-title">For You, Fatema Tuzzohora Mohona</h1>
+          <p class="welcome-text">
+            A little something I created with all my heart
+          </p>
+          <button id="startBtn" class="btn btn-primary">
+            Begin Our Journey
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Her Section -->
+    <section id="aboutHer" class="section hidden">
+      <div class="container">
+        <h2 class="section-title">The Amazing Person You Are</h2>
+        <div class="traits-grid">
+          <div class="trait-card" data-trait="funny">
+            <div class="trait-icon">😄</div>
+            <h3>Funny</h3>
+            <p class="trait-desc hidden">
+              Your laughter is contagious, and you know exactly how to make any
+              day brighter.
+            </p>
+          </div>
+          <div class="trait-card" data-trait="mature">
+            <div class="trait-icon">🧠</div>
+            <h3>Mature</h3>
+            <p class="trait-desc hidden">
+              Your wisdom beyond your years always amazes me.
+            </p>
+          </div>
+          <div class="trait-card" data-trait="understanding">
+            <div class="trait-icon">🤗</div>
+            <h3>Understanding</h3>
+            <p class="trait-desc hidden">
+              You listen with your heart, and that's one of the things I cherish
+              most.
+            </p>
+          </div>
+          <div class="trait-card" data-trait="kind">
+            <div class="trait-icon">❤️</div>
+            <h3>Kind</h3>
+            <p class="trait-desc hidden">
+              Your kindness touches everyone around you, including me.
+            </p>
+          </div>
+          <div class="trait-card" data-trait="good-hearted">
+            <div class="trait-icon">🌟</div>
+            <h3>Good-hearted</h3>
+            <p class="trait-desc hidden">
+              Your pure heart shines through in everything you do.
+            </p>
+          </div>
+        </div>
+        <button class="btn btn-secondary next-btn" data-target="journey">
+          Continue
+        </button>
+      </div>
+    </section>
+
+    <!-- Our Journey Section -->
+    <section id="journey" class="section hidden">
+      <div class="container">
+        <h2 class="section-title">Our Beautiful Journey</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3>Our Conversation</h3>
+              <div class="message">
+                <p class="her-message">
+                  আমি যা পিক লাভার, আমার জামাই এর কপালে দুঃখ আছে।
+                </p>
+                <p class="user-message">ওহ আচ্ছা আমার ফটোগ্রাফি শখ,</p>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3>Checking In</h3>
+              <div class="message">
+                <p class="user-message">তুমি কি ঠিক আছো</p>
+                <p class="her-message">নাহ, মরে গেছি আমি 😑</p>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3>Lighthearted Moment</h3>
+              <div class="message">
+                <p class="user-message">আমিও রিপ্লাই দিব</p>
+                <p class="her-message">খুব চালাক না?</p>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3>Emotional Connection</h3>
+              <div class="message">
+                <p class="her-message">হুম, খুব কষ্ট দিতে পারি</p>
+                <p class="her-message">ইমোশনাল হয়ে গেলাম</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-secondary next-btn" data-target="sharee">
+          Continue
+        </button>
+      </div>
+    </section>
+
+    <!-- The Sharee Moment Section -->
+    <section id="sharee" class="section hidden">
+      <div class="container">
+        <h2 class="section-title">The Sharee That Stole My Heart</h2>
+        <div class="sharee-content">
+          <div class="sharee-gallery">
+            <div class="gallery-grid">
+              <div class="gallery-item">
+                <img
+                  src="./photos/mohona1.jpg"
+                  alt="Mohona in sharee"
+                  class="gallery-photo"
+                />
+              </div>
+              <div class="gallery-item">
+                <img
+                  src="./photos/mohona2.jpg"
+                  alt="Mohona in sharee"
+                  class="gallery-photo"
+                />
+              </div>
+              <div class="gallery-item">
+                <img
+                  src="./photos/mohona3.jpg"
+                  alt="Mohona in sharee"
+                  class="gallery-photo"
+                />
+              </div>
+              <div class="gallery-item">
+                <img
+                  src="./photos/mohona4.jpg"
+                  alt="Mohona in sharee"
+                  class="gallery-photo"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="sharee-story" id="shareeStory">
+            <div class="story-text bengali-text" id="bengaliText">
+              <p>
+                তোমাকে শাড়িতে দেখলে আমার ভেতরে সবকিছু এক মুহূর্তে থমকে যায়।
+              </p>
+              <p>
+                কোনো নির্দিষ্ট দিন নয়, কোনো একটা শাড়িও না তুমি যখনই শাড়ি পরো,
+                মনে হয় সবকিছু হঠাৎ করে নীরব হয়ে গেছে। শাড়িটা যেভাবে তোমার
+                সঙ্গে মিশে যায়, রঙটা যেভাবে তোমার হাসিকে আরও প্রাণবন্ত করে
+                তোলে, আর তোমার সেই স্বাভাবিক ভঙ্গি সব মিলিয়ে তুমি অসম্ভব
+                সুন্দর।
+              </p>
+              <p>
+                ঠিক তখনই বুঝি, এটা শুধু মুগ্ধতা নয়। অনুভূতিটা অনেক গভীর, অনেক
+                বেশি সত্যি।
+              </p>
+              <p>
+                আজও সেই ছবি মনে পড়লে বুকের ভেতরটা হালকা কেঁপে ওঠে, আর হৃদয়টা
+                নিজের অজান্তেই এক বিট মিস করে।
+              </p>
+            </div>
+            <div class="story-text english-text hidden" id="englishText">
+              <p>
+                The moment I saw you in that saree, everything inside me came to
+                a halt.
+              </p>
+              <p>
+                It wasn't about any specific day or any particular saree.
+                Whenever you wear a saree, it feels like everything suddenly
+                becomes quiet. The way the fabric embraces you, how the colors
+                make your smile even more vibrant, and that natural grace of
+                yours combine to make you incredibly beautiful.
+              </p>
+              <p>
+                That's when I realized this wasn't just infatuation. The feeling
+                was much deeper, much more real.
+              </p>
+              <p>
+                Even today, when I think of that image, my chest flutters
+                slightly, and my heart unknowingly misses a beat.
+              </p>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-secondary next-btn" data-target="reasons">
+          Continue
+        </button>
+      </div>
+    </section>
+
+    <!-- Reasons I Love You Section -->
+    <section id="reasons" class="section hidden">
+      <div class="container">
+        <h2 class="section-title">Why I Love You</h2>
+        <div class="reasons-container">
+          <div class="reason-item">
+            <div class="reason-number">1</div>
+            <p class="reason-text hidden">
+              Because your smile lights up my world
+            </p>
+          </div>
+          <div class="reason-item">
+            <div class="reason-number">2</div>
+            <p class="reason-text hidden">
+              Because you understand me like no one else
+            </p>
+          </div>
+          <div class="reason-item">
+            <div class="reason-number">3</div>
+            <p class="reason-text hidden">
+              Because your kindness inspires me to be better
+            </p>
+          </div>
+          <div class="reason-item">
+            <div class="reason-number">4</div>
+            <p class="reason-text hidden">
+              Because every conversation with you feels like a gift
+            </p>
+          </div>
+          <div class="reason-item">
+            <div class="reason-number">5</div>
+            <p class="reason-text hidden">
+              Because you make even the ordinary moments extraordinary
+            </p>
+          </div>
+          <div class="reason-item">
+            <div class="reason-number">6</div>
+            <p class="reason-text hidden">
+              Because your laughter is my favorite sound
+            </p>
+          </div>
+        </div>
+        <button class="btn btn-secondary next-btn" data-target="proposal">
+          Continue
+        </button>
+      </div>
+    </section>
+
+    <!-- Proposal Section -->
+    <section id="proposal" class="section hidden">
+      <div class="container">
+        <h2 class="section-title">My Heart's Desire</h2>
+        <div class="proposal-content">
+          <div class="proposal-text">
+            <p>As I've thought about all the amazing moments we've shared...</p>
+            <p>
+              The laughter, the deep conversations, the way you make me feel...
+            </p>
+            <p>I've realized something important.</p>
+            <p>I don't want these moments to end.</p>
+            <p>
+              I want to keep making memories with you, to keep learning about
+              you, to keep falling in love with you every single day.
+            </p>
+            <p>You've become the most important person in my life.</p>
+            <p>So I have a question for you...</p>
+          </div>
+          <div class="proposal-question">
+            <h3>Will you be mine forever?</h3>
+          </div>
+          <div class="proposal-buttons">
+            <button id="yesBtn" class="btn btn-primary">Yes!</button>
+            <button id="noBtn" class="btn btn-secondary">No</button>
+            <button id="waitBtn" class="btn btn-tertiary">
+              Wait, let me think...
+            </button>
+          </div>
+          <div class="proposal-message">
+            <label for="messageInput">Your Message:</label>
+            <div class="message-input-container">
+              <textarea
+                id="messageInput"
+                placeholder="Say something from your heart..."
+                rows="4"
+              ></textarea>
+              <button id="sendMessageBtn" class="btn btn-primary send-btn">
+                Send
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Message Section -->
+    <section id="final" class="section hidden">
+      <div class="container">
+        <div class="final-content">
+          <h2 class="section-title">Thank You</h2>
+          <p>For being the amazing person you are.</p>
+          <p>For bringing so much joy into my life.</p>
+          <p>For loving me just as I am.</p>
+          <p class="final-love">
+            I love you more than words can say, Fatema Tuzzohora Mohona.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
